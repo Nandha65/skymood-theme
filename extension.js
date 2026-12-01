@@ -7,6 +7,7 @@ const Pulse = require('./src/pulse');
 const { sunTimes, parseClock, formatClock } = require('./src/solar');
 const CE = require('./src/colorEngine');
 const Sync = require('./src/syncAndShare');
+const Wallpaper = require('./src/wallpaper');
 
 /** The two adaptive themes. Each gets its own colors in settings, scoped to its name. */
 const THEMES = { dark: 'Skymood Adaptive', light: 'Skymood Adaptive Light' };
@@ -40,6 +41,8 @@ let flowTicks = 0; // 15s flow ticks since activation, to persist flow time in s
 const overwrites = new Sync.OverwriteDetector();
 let lastOwnWrite = 0; // when this window last wrote colors, to tell its own changes from others'
 let lastWritten = null; // the scoped colors this window last wrote, per theme key
+const wallpaper = new Wallpaper.WallpaperSync(); // desktop picture: one change at a time, no repeats
+let wallpaperWarned = false; // warn about a missing folder or a blocked command once per session
 
 // Live playful state
 const live = {
@@ -306,6 +309,7 @@ async function render() {
   if (previewing || celebrating) return;
   const info = computeState(nowMinutes());
   updateStatus(info);
+  syncWallpaper(info);
   if (canWrite()) await applyColors(info, info.variant);
   return info;
 }
@@ -504,6 +508,7 @@ async function previewCycle() {
           const tag = info.fx.golden > 0.35 ? ' ✨ golden hour' : '';
           progress.report({ message: `${formatClock(minute)} · ${LABELS[info.state.dominant]}${tag}`, increment: 100 / frames });
           updateStatus(info, `$(play) ${formatClock(minute)}`);
+          syncWallpaper(info, { quiet: true });
           await applyColors(info, variant);
           await sleep(140);
         }
@@ -512,6 +517,85 @@ async function previewCycle() {
   } finally {
     previewing = false;
     await render();
+  }
+}
+
+// ---------------- desktop wallpaper (Skymood Studio) ----------------
+
+const wallpaperOn = () => cfg().get('syncDesktopWallpaper', false);
+const GET_WALLPAPERS = 'Get 4K/5K Wallpapers (Skymood Studio)';
+
+/** The Studio wallpaper that matches this state, or null if the folder has none. */
+function wallpaperFor(info) {
+  const dir = Wallpaper.resolveDir(cfg().get('wallpaperDirectory', ''));
+  if (!dir) return { dir, file: null };
+  const size = cfg().get('wallpaperSize', '4k');
+  const file = Wallpaper.pickWallpaper(Wallpaper.listWallpapers(dir), dir,
+    { phase: info.state.dominant, atmosphere: info.atmosphere, variant: info.variant, size });
+  return { dir, file };
+}
+
+async function offerStudio(message, ...extra) {
+  const a = await vscode.window.showInformationMessage(message, GET_WALLPAPERS, ...extra);
+  if (a === GET_WALLPAPERS) vscode.env.openExternal(vscode.Uri.parse(Wallpaper.STUDIO_URL));
+  return a;
+}
+
+/** Sets the desktop wallpaper to match the sky, when sync is on. Silent unless something needs the user. */
+function syncWallpaper(info, { force = false, quiet = false } = {}) {
+  if (!wallpaperOn()) return Promise.resolve();
+  const { dir, file } = wallpaperFor(info);
+  if (!file) {
+    if (!quiet && !wallpaperWarned) {
+      wallpaperWarned = true;
+      const where = dir ? `No Skymood wallpapers found in ${dir}.` : 'No wallpaper folder is set.';
+      offerStudio(`Skymood: desktop wallpaper sync is on, but ${where}`, 'Set Folder', 'Turn Off Sync').then(a => {
+        if (a === 'Set Folder') setWallpaperFolder();
+        if (a === 'Turn Off Sync') cfg().update('syncDesktopWallpaper', false, vscode.ConfigurationTarget.Global);
+      });
+    }
+    return Promise.resolve();
+  }
+  return wallpaper.apply(file, { force }).catch(e => {
+    if (quiet || wallpaperWarned) return;
+    wallpaperWarned = true;
+    vscode.window.showWarningMessage(`Skymood: couldn't change the desktop wallpaper. ${e.message}`, 'Turn Off Sync').then(a => {
+      if (a === 'Turn Off Sync') cfg().update('syncDesktopWallpaper', false, vscode.ConfigurationTarget.Global);
+    });
+  });
+}
+
+/** Lets the user pick their Studio wallpaper folder, turns sync on and sets the wallpaper right away. */
+async function setWallpaperFolder() {
+  const current = Wallpaper.resolveDir(cfg().get('wallpaperDirectory', ''));
+  const picked = await vscode.window.showOpenDialog({
+    canSelectFolders: true, canSelectFiles: false, canSelectMany: false,
+    openLabel: 'Use This Folder', title: 'Skymood: choose your Skymood Studio wallpapers folder',
+    defaultUri: current ? vscode.Uri.file(current) : undefined
+  });
+  if (!picked || !picked.length) {
+    await offerStudio("Don't have the sky wallpapers yet? They come with Skymood Studio, in 4K and 5K for every phase and atmosphere.");
+    return;
+  }
+  const dir = picked[0].fsPath;
+  if (!Wallpaper.listWallpapers(dir).length) {
+    const a = await offerStudio(`No Skymood wallpapers found in ${dir}. Choose the "wallpapers" folder from your Skymood Studio download.`, 'Choose Another Folder');
+    if (a === 'Choose Another Folder') return setWallpaperFolder();
+    return;
+  }
+  const G = vscode.ConfigurationTarget.Global;
+  await cfg().update('wallpaperDirectory', dir, G);
+  await cfg().update('syncDesktopWallpaper', true, G);
+  wallpaper.reset();
+  wallpaperWarned = false;
+  const info = computeState(nowMinutes());
+  try {
+    const { file } = wallpaperFor(info);
+    if (!file) throw new Error(`No wallpaper for ${LABELS[info.state.dominant]} in that folder.`);
+    await wallpaper.apply(file, { force: true });
+    vscode.window.showInformationMessage(`Skymood: your desktop now follows the sky (${LABELS[info.state.dominant]} · ${CE.ATMOSPHERES[info.atmosphere].label}).`);
+  } catch (e) {
+    vscode.window.showWarningMessage(`Skymood: couldn't change the desktop wallpaper. ${e.message}`);
   }
 }
 
@@ -660,6 +744,8 @@ async function menu() {
     cmd('$(location) Set Location (City or Coordinates)', 'skymood.setLocation',
       { description: cfg().get('cityName', '') || undefined }),
     cmd('$(play) Preview a Full Day (7s)', 'skymood.previewCycle'),
+    cmd('$(device-desktop) Set Desktop Wallpaper Folder', 'skymood.setWallpaperFolder',
+      { description: wallpaperOn() ? 'Wallpaper follows the sky' : 'Skymood Studio' }),
     sep('Playful'),
     cmd(`$(sparkle) Toggle Playful Effects`, 'skymood.togglePlayful', { description: playful ? 'On' : 'Off' }),
     cmd('$(flame) Celebrate!', 'skymood.celebrate'),
@@ -711,6 +797,7 @@ function activate(context) {
   reg('skymood.selectAtmosphere', selectAtmosphere);
   reg('skymood.copySetupCard', () => Sync.copySetupCard(vscode, cardInfo()));
   reg('skymood.configureSync', () => Sync.configureSync(vscode));
+  reg('skymood.setWallpaperFolder', setWallpaperFolder);
 
   cleanupLegacy();
   const scan = scanErrors();
@@ -728,6 +815,10 @@ function activate(context) {
       if (e.affectsConfiguration('skymood.appearance')) applyAppearance();
       if (e.affectsConfiguration('window.autoDetectColorScheme')) syncAppearance();
       if (e.affectsConfiguration('workbench.colorCustomizations')) checkForeignOverwrite();
+      if (['wallpaperDirectory', 'syncDesktopWallpaper', 'wallpaperSize'].some(k => e.affectsConfiguration(`skymood.${k}`))) {
+        wallpaper.reset();
+        wallpaperWarned = false;
+      }
       if (WATCHED_SETTINGS.some(s => e.affectsConfiguration(s))) render().then(scheduleLoop);
     }),
     // Fires once the new theme is on screen (the setting can land before the theme does) and when

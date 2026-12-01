@@ -2,7 +2,7 @@
   "name": "skymood-theme",
   "displayName": "Skymood — Adaptive Day/Night Theme",
   "description": "A living color theme, in dark and light, that shifts with your day, plus playful touches: a glow when you are in the flow, a soft red pulse when new errors appear, confetti when your errors hit zero, golden hour at sunset and the moon phase at night.",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "publisher": "mvnandhakumar",
   "author": {
     "name": "Nandha Kumar"
@@ -169,6 +169,11 @@
         "command": "skymood.configureSync",
         "title": "Configure Settings Sync for Multi-Machine",
         "category": "Skymood"
+      },
+      {
+        "command": "skymood.setWallpaperFolder",
+        "title": "Set Desktop Wallpaper Folder",
+        "category": "Skymood"
       }
     ],
     "configuration": {
@@ -244,6 +249,22 @@
           "type": "string",
           "default": "",
           "description": "Optional display label for your configured solar location."
+        },
+        "skymood.wallpaperDirectory": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Folder with your [Skymood Studio](https://techrefiner.gumroad.com/l/skymood-studio) sky wallpapers (`skymood-<phase>-<atmosphere>-4k.jpg`), for example `~/Pictures/Skymood-Studio/wallpapers`. Set it with **Skymood: Set Desktop Wallpaper Folder**."
+        },
+        "skymood.syncDesktopWallpaper": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Change your desktop wallpaper to match the sky whenever the phase or atmosphere changes, using the wallpapers in `#skymood.wallpaperDirectory#`. macOS, Windows and GNOME on Linux. On macOS, allow VS Code to control System Events the first time."
+        },
+        "skymood.wallpaperSize": {
+          "type": "string",
+          "enum": ["4k", "5k"],
+          "default": "4k",
+          "description": "Which wallpaper resolution to use when both are in the folder."
         },
         "skymood.nightWarmth": {
           "type": "number",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0
+- 🖼️ **Desktop wallpaper sync** for Skymood Studio's 4K/5K sky wallpapers. Run **Skymood: Set Desktop Wallpaper Folder**, pick the `wallpapers` folder from your Studio download, and your desktop changes with the sky: on every phase and atmosphere change, and during **Preview a Full Day**. Works on macOS (`osascript`), Windows (PowerShell) and GNOME on Linux (`gsettings`). New settings `skymood.wallpaperDirectory`, `skymood.syncDesktopWallpaper` (off by default) and `skymood.wallpaperSize` (`4k` or `5k`). Also in the status bar menu.
+- If the folder has no Skymood wallpapers, Skymood says so and links to Skymood Studio.
+- README footer now credits TechRefiner.
+
 ## 2.0.1
 - The celebration badge is smaller (18px text, tighter padding), so it sits better in narrow editors.
 - README: the Studio comparison table no longer mentions a Discord role.

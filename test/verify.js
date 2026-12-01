@@ -276,15 +276,15 @@ test('extension.js loads and exports activate/deactivate', () => {
     Module._load = load;
   }
 });
-test('package.json: version 2.0.x, every command is registered, no runtime dependencies', () => {
+test('package.json: version 2.x, every command is registered, no runtime dependencies', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-  assert.ok(/^2\.0\.\d+$/.test(pkg.version), pkg.version);
+  assert.ok(/^2\.\d+\.\d+$/.test(pkg.version), pkg.version);
   assert.strictEqual(pkg.publisher, 'mvnandhakumar');
   assert.strictEqual(pkg.main, './extension.js');
   assert.ok(!pkg.dependencies, 'no dependencies allowed');
   const src = fs.readFileSync(path.join(root, 'extension.js'), 'utf8');
   for (const { command } of pkg.contributes.commands) assert.ok(src.includes(`'${command}'`), `${command} not registered`);
-  for (const id of ['enable', 'previewCycle', 'pickPhase', 'setLocation', 'togglePlayful', 'celebrate', 'removeOverrides', 'menu', 'selectAtmosphere', 'copySetupCard', 'configureSync']) {
+  for (const id of ['enable', 'previewCycle', 'pickPhase', 'setLocation', 'togglePlayful', 'celebrate', 'removeOverrides', 'menu', 'selectAtmosphere', 'copySetupCard', 'configureSync', 'setWallpaperFolder']) {
     assert.ok(pkg.contributes.commands.some(c => c.command === `skymood.${id}`), id);
   }
   for (const f of ['themes/skymood-adaptive.json', 'themes/skymood-adaptive-light.json']) assert.ok(fs.existsSync(path.join(root, f)), f);
@@ -296,6 +296,69 @@ test('no network or telemetry APIs in the source', () => {
     const text = fs.readFileSync(path.join(root, f), 'utf8');
     assert.ok(!/require\(['"](https?|net|dgram|tls|http2)['"]\)|\bfetch\(|XMLHttpRequest|WebSocket/.test(text), `${f} touches the network`);
   }
+});
+
+
+console.log('Desktop wallpaper sync');
+const W = require(path.join(root, 'src/wallpaper'));
+const studioFiles = [];
+for (const ph of ['night', 'dawn', 'day', 'dusk']) for (const a of ['clear', 'overcast', 'arctic', 'amber']) for (const s of ['4k', '5k']) studioFiles.push(`skymood-${ph}-${a}-${s}.jpg`);
+test('wallpaper settings and command are declared', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const props = pkg.contributes.configuration.properties;
+  assert.strictEqual(props['skymood.wallpaperDirectory'].default, '');
+  assert.strictEqual(props['skymood.syncDesktopWallpaper'].default, false);
+  assert.deepStrictEqual(props['skymood.wallpaperSize'].enum, ['4k', '5k']);
+});
+test('resolveDir expands ~ and leaves empty values empty', () => {
+  assert.strictEqual(W.resolveDir('', '/home/u'), '');
+  assert.strictEqual(W.resolveDir('  ~/Pictures/Sky ', '/home/u'), path.join('/home/u', 'Pictures/Sky'));
+  assert.strictEqual(W.resolveDir('~', '/home/u'), '/home/u');
+});
+test('pickWallpaper finds the exact look, then falls back by size, appearance and atmosphere', () => {
+  const d = '/w';
+  assert.strictEqual(W.pickWallpaper(studioFiles, d, { phase: 'dusk', atmosphere: 'amber', size: '5k' }), path.join(d, 'skymood-dusk-amber-5k.jpg'));
+  assert.strictEqual(W.pickWallpaper(['skymood-day-arctic-5k.jpg'], d, { phase: 'day', atmosphere: 'arctic', size: '4k' }), path.join(d, 'skymood-day-arctic-5k.jpg'));
+  assert.strictEqual(W.pickWallpaper(studioFiles, d, { phase: 'night', atmosphere: 'clear', variant: 'light' }), path.join(d, 'skymood-night-clear-4k.jpg'));
+  assert.strictEqual(W.pickWallpaper([...studioFiles, 'skymood-night-clear-light-4k.jpg'], d, { phase: 'night', variant: 'light' }), path.join(d, 'skymood-night-clear-light-4k.jpg'));
+  assert.strictEqual(W.pickWallpaper(['skymood-dawn-clear-4k.jpg'], d, { phase: 'dawn', atmosphere: 'overcast' }), path.join(d, 'skymood-dawn-clear-4k.jpg'));
+  assert.strictEqual(W.pickWallpaper(['holiday.jpg'], d, { phase: 'day' }), null);
+});
+test('listWallpapers only counts Skymood files and tolerates a missing folder', () => {
+  assert.deepStrictEqual(W.listWallpapers(path.join(root, 'no-such-folder')), []);
+  assert.ok(W.PATTERN.test('skymood-dusk-amber-light-5k.jpg') && !W.PATTERN.test('skymood-noon-clear-4k.jpg'));
+});
+test('commandFor builds safe per-OS commands (no shell interpolation of the path)', () => {
+  const f = '/Users/a/Sky "Pack"/skymood-day-clear-4k.jpg';
+  const [mac, macArgs] = W.commandFor(f, 'darwin');
+  assert.strictEqual(mac, 'osascript');
+  assert.ok(macArgs[1].includes('POSIX file "/Users/a/Sky \\"Pack\\"/skymood-day-clear-4k.jpg"'));
+  const [win, winArgs] = W.commandFor("C:\\Users\\o'neil\\skymood-day-clear-4k.jpg", 'win32');
+  assert.strictEqual(win, 'powershell.exe');
+  assert.ok(winArgs[winArgs.length - 1].includes("'C:\\Users\\o''neil\\skymood-day-clear-4k.jpg'"));
+  const [lin, linArgs] = W.commandFor('/home/u/sky pics/skymood-day-clear-4k.jpg', 'linux');
+  assert.strictEqual(lin, 'sh');
+  assert.strictEqual(linArgs[linArgs.length - 1], 'file:///home/u/sky%20pics/skymood-day-clear-4k.jpg');
+  assert.strictEqual(W.commandFor(f, 'aix'), null);
+});
+test('WallpaperSync skips repeats, keeps order, and recovers after a failure', async () => {
+  const calls = [];
+  let failNext = false;
+  const sync = new W.WallpaperSync({ set: async f => { calls.push(f); if (failNext) { failNext = false; throw new Error('blocked'); } } });
+  await sync.apply('a'); await sync.apply('a'); await sync.apply('b');
+  assert.deepStrictEqual(calls, ['a', 'b']);
+  failNext = true;
+  await assert.rejects(sync.apply('c'), /blocked/);
+  await sync.apply('c'); // a failed file is retried
+  await sync.apply('c', { force: true });
+  assert.deepStrictEqual(calls, ['a', 'b', 'c', 'c', 'c']);
+  await Promise.all([sync.apply('d'), sync.apply('e')]);
+  assert.deepStrictEqual(calls.slice(-2), ['d', 'e']);
+});
+test('setWallpaper reports a macOS Automation block in plain words', async () => {
+  const run = (cmd, args, opts, cb) => cb(Object.assign(new Error('x'), { stderr: 'execution error: Not authorized to send Apple events to System Events. (-1743)' }));
+  await assert.rejects(W.setWallpaper('/x.jpg', 'darwin', run), /Privacy & Security/);
+  await assert.rejects(W.setWallpaper('/x.jpg', 'aix'), /isn't supported/);
 });
 
 Promise.all(pending).then(() => console.log(`\n${passed} passed${process.exitCode ? ', some FAILED' : ''}`));

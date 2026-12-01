@@ -76,6 +76,7 @@ Every effect can be switched off on its own, or all at once with **Skymood: Togg
 | Skymood: Select Atmosphere Profile | Clear, Overcast, Arctic or Amber |
 | Skymood: Copy Setup Card (Share Your Sky) | Copies a Markdown card of your phase, atmosphere, moon and flow streak; can save it as a 600×240 SVG |
 | Skymood: Configure Settings Sync for Multi-Machine | Keeps Skymood's colors per machine, in one click |
+| Skymood: Set Desktop Wallpaper Folder | Links your local Skymood Studio 4K/5K wallpaper pack to sync your macOS/Windows desktop with the current sky |
 | Skymood: Toggle Playful Effects | All playful effects on or off |
 | Skymood: Celebrate! | Because you deserve it |
 | Skymood: Remove Adaptive Overrides from Settings | Cleans up everything Skymood wrote |
@@ -98,6 +99,8 @@ Or just click the Skymood item in the status bar, which is also where you switch
 | `skymood.playful.flowGlow` / `bugMood` / `errorPulse` / `celebrate` / `confetti` / `goldenHour` / `moonPhase` | `true` | Each effect on its own |
 | `skymood.updateIntervalMinutes` | `5` | How often the colors refresh |
 | `skymood.showStatusBar` | `true` | Show the status bar item |
+| `skymood.wallpaperDirectory` / `skymood.syncDesktopWallpaper` | `""` / `false` | Folder path for Skymood Studio wallpapers and automatic OS background sync |
+| `skymood.wallpaperSize` | `4k` | `4k` or `5k`, when the folder has both |
 
 ## 🎨 Also included
 
@@ -114,7 +117,7 @@ Prefer a fixed look? These are included as regular themes:
 
 ## 🔒 Privacy and how it works
 
-Everything runs locally: no network calls and no telemetry, and your location stays on your machine. Skymood writes its colors into `workbench.colorCustomizations` and `editor.tokenColorCustomizations`, **scoped to `[Skymood Adaptive]` and `[Skymood Adaptive Light]` only**, so your other themes and your own tweaks are untouched. With several windows open, the one you're working in sets the colors.
+Everything runs locally: no network calls and no telemetry, and your location stays on your machine. Desktop wallpaper sync is off unless you turn it on; it then runs your OS's own wallpaper command (`osascript` on macOS, PowerShell on Windows, `gsettings` on GNOME) with a file from your wallpaper folder, and nothing else. Skymood writes its colors into `workbench.colorCustomizations` and `editor.tokenColorCustomizations`, **scoped to `[Skymood Adaptive]` and `[Skymood Adaptive Light]` only**, so your other themes and your own tweaks are untouched. With several windows open, the one you're working in sets the colors.
 
 **Settings Sync on several machines?** Those two settings sync like any other, so machines in different timezones would keep repainting each other. Run **Skymood: Configure Settings Sync for Multi-Machine** and Skymood adds both to `settingsSync.ignoredSettings` for you, keeping every entry you already had. If it notices another machine or window repeatedly rewriting its colors, it offers the same tip once. Note that this also stops syncing any color customizations of your own.
 
@@ -132,7 +135,7 @@ Questions, ideas, or a screenshot of your setup at golden hour? Join the [Skymoo
 | Real solar and lunar astronomy, offline | ✅ | ✅ |
 | 4 atmospheres and city picker | ✅ | ✅ |
 | Playful effects and setup card | ✅ | ✅ |
-| 4K and 5K dynamic wallpapers, with a Windows and macOS background switcher | | ✅ |
+| 4K and 5K dynamic wallpapers, synced from VS Code or with a Windows and macOS background switcher | | ✅ |
 | 7 terminal and shell ports: Windows Terminal, iTerm2, Ghostty, Warp, Alacritty, WezTerm, Starship | | ✅ |
 | Custom accent generator: your brand color to a VS Code, terminal and wallpaper bundle | | ✅ |
 | Private repo access, with every update | | ✅ |
@@ -145,6 +148,6 @@ Skymood is free, MIT-licensed and built in the open. If it makes your late-night
 - Leave a ⭐ on [GitHub](https://github.com/Nandha65/skymood-theme)
 - Share your sky with **Skymood: Copy Setup Card**
 
-<sub>More tools by Nandha Kumar: [PlanForge](https://planforge.web.app), a TypeScript engine for spatial layout editors and grid planners.</sub>
+<sub>More tools by TechRefiner: [PlanForge](https://planforge.web.app), a TypeScript engine for spatial layout editors and grid planners.</sub>
 
-<sub>MIT License · Made by Nandha Kumar</sub>
+<sub>MIT License · Built by TechRefiner</sub>

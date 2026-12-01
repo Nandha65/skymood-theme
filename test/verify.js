@@ -63,6 +63,11 @@ test('polar day and polar night return null (the extension then uses fixed times
   assert.strictEqual(S.sunTimes(new Date(2024, 5, 21, 12), 69.65, 18.96, 120), null);
   assert.strictEqual(S.sunTimes(new Date(2024, 11, 21, 12), 69.65, 18.96, 60), null);
 });
+test('invalid coordinates return null instead of NaN times', () => {
+  assert.strictEqual(S.sunTimes(new Date(2024, 5, 1, 12), NaN, 0, 0), null);
+  assert.strictEqual(S.sunTimes(new Date(2024, 5, 1, 12), 40, undefined, 0), null);
+});
+
 test('southern summer is longer than southern winter', () => {
   const len = t => (t.sunset - t.sunrise + 1440) % 1440;
   assert.ok(len(S.sunTimes(new Date(2024, 11, 21, 12), -33.87, 151.21, 660)) > len(S.sunTimes(new Date(2024, 5, 21, 12), -33.87, 151.21, 660)) + 180);

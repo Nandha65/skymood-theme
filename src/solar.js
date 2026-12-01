@@ -14,6 +14,7 @@ const norm = m => ((m % 1440) + 1440) % 1440;
  * @returns {{sunrise:number, sunset:number} | null} minutes since local midnight, or null in polar day/night
  */
 function sunTimes(date, lat, lon, tzOffsetMinutes = -date.getTimezoneOffset()) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
   const start = new Date(date.getFullYear(), 0, 0);
   const dayOfYear = Math.floor((date - start) / 86400000);
   const g = ((2 * Math.PI) / 365) * (dayOfYear - 1);
@@ -25,7 +26,7 @@ function sunTimes(date, lat, lon, tzOffsetMinutes = -date.getTimezoneOffset()) {
     - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
 
   const cosHa = Math.cos(rad(90.833)) / (Math.cos(rad(lat)) * Math.cos(decl)) - Math.tan(rad(lat)) * Math.tan(decl);
-  if (cosHa < -1 || cosHa > 1) return null;
+  if (!Number.isFinite(cosHa) || cosHa < -1 || cosHa > 1) return null;
   const ha = deg(Math.acos(cosHa));
   return {
     sunrise: norm(720 - 4 * (lon + ha) - eqTime + tzOffsetMinutes),

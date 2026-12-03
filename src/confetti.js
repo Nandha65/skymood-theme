@@ -42,6 +42,13 @@ const SHAPES = [
 const FALLBACK_COLORS = ['#ffd479', '#ff7eb6', '#5cc8ff', '#9ee493', '#c792ea', '#ff9f6e'];
 
 let current; // { type, timer }
+let lastError; // most recent failure, kept so a command or test can report it
+
+/** Records a failure (message, stack, time) to the console and `lastError`; never throws. */
+function recordError(where, e) {
+  lastError = { where, message: String(e && e.message || e), stack: e && e.stack, at: new Date().toISOString() };
+  console.error(`[skymood] confetti ${where} failed: ${lastError.message}`);
+}
 
 function reducedMotion() {
   return vscode.workspace.getConfiguration('workbench').get('reduceMotion') === 'on';
@@ -155,6 +162,9 @@ function play(kind = 'party', opts = {}) {
 
   const frame = () => {
     if (current !== mine) return;
+    try { draw(); } catch (e) { recordError('frame', e); stop(); }
+  };
+  const draw = () => {
     const t = Date.now() - started;
     const options = [];
     const b = opts.label ? badgeAt(t) : null;
@@ -203,7 +213,7 @@ function play(kind = 'party', opts = {}) {
     else stop();
   };
   frame();
-  return true;
+  return !!current;
 }
 
-module.exports = { play, stop, BURSTS, makePieces, pieceAt, badgeAt, centreX, badgeHalfWidth };
+module.exports = { getLastError: () => lastError, play, stop, BURSTS, makePieces, pieceAt, badgeAt, centreX, badgeHalfWidth };

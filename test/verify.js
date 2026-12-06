@@ -166,6 +166,8 @@ console.log('\nStatus, git and terminal colors');
             apart('terminal.ansiGreen', 'terminal.ansiYellow', 6);
             apart('terminal.ansiBlue', 'terminal.ansiCyan', 6);
             apart('terminal.ansiGreen', 'terminal.ansiCyan', 5);
+            apart('terminal.ansiRed', 'terminal.ansiMagenta', 6);
+            apart('terminal.ansiBlue', 'terminal.ansiMagenta', 6);
             assert.ok(P.contrast(c['gitDecoration.addedResourceForeground'], c['sideBar.background']) >= 4.5, `${at}: git added on sidebar`);
             for (const k of ['editorError', 'editorWarning', 'editorInfo']) {
               assert.ok(P.contrast(c[`${k}.foreground`], bg) >= 3, `${at}: ${k} squiggle`);

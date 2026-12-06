@@ -149,7 +149,7 @@
     "terminal.ansiGreen": "#256b42",
     "terminal.ansiYellow": "#8c6500",
     "terminal.ansiBlue": "#5a4fc0",
-    "terminal.ansiMagenta": "#aa3069",
+    "terminal.ansiMagenta": "#8c2c83",
     "terminal.ansiCyan": "#0e7488",
     "terminal.ansiWhite": "#706982",
     "terminal.ansiBrightBlack": "#544e63",
@@ -157,7 +157,7 @@
     "terminal.ansiBrightGreen": "#1f5b38",
     "terminal.ansiBrightYellow": "#775600",
     "terminal.ansiBrightBlue": "#4d43a3",
-    "terminal.ansiBrightMagenta": "#912959",
+    "terminal.ansiBrightMagenta": "#77256f",
     "terminal.ansiBrightCyan": "#0c6374",
     "terminal.ansiBrightWhite": "#8c8699",
     "input.background": "#ebe4ee",
@@ -285,6 +285,7 @@
       "scope": [
         "entity.name.type",
         "entity.name.class",
+        "entity.name.namespace",
         "support.class",
         "support.type",
         "entity.other.inherited-class",
@@ -309,6 +310,7 @@
         "constant.language",
         "constant.other",
         "variable.other.constant",
+        "variable.other.enummember",
         "support.constant"
       ],
       "settings": {
@@ -344,6 +346,15 @@
         "variable.other.object.property",
         "support.type.property-name",
         "meta.object-literal.key"
+      ],
+      "settings": {
+        "foreground": "#784163"
+      }
+    },
+    {
+      "name": "Readonly property",
+      "scope": [
+        "variable.other.constant.property"
       ],
       "settings": {
         "foreground": "#784163"

@@ -2,9 +2,10 @@
 
 ## 2.2.0
 - 🌅 **Preview Sunrise or Sunset**: plays just one transition, Night → Dawn → Day or Day → Dusk → Night, using today's sun times and your atmosphere's twilight. Also in the status bar menu.
-- Status colors of their own, in every phase. Each palette now has a gold for warnings, a blue for info, a green for "added" and a cyan for the terminal, instead of borrowing syntax colors. Before, at night, a warning, an error and a modified file were all near-identical oranges, and at dusk "added" files and terminal green were yellow. The change covers squiggles, the overview ruler, the Problems panel, git decorations, the gutter, diffs and the terminal.
+- Status colors of their own, in every phase. Each palette now has a gold for warnings, a blue for info, a green for "added", and a cyan and an orchid magenta for the terminal, instead of borrowing syntax colors. Before, at night, a warning, an error and a modified file were all near-identical oranges, at dusk "added" files and terminal green were yellow, and night terminal red and magenta were nearly the same coral. The change covers squiggles, the overview ruler, the Problems panel, git decorations, the gutter, diffs and the terminal.
 - Terminal colors get the same readability clamp as code: every ANSI text color stays at or above 4.5:1 against the terminal background, in every phase and atmosphere. In light themes, terminal white was as low as 2.3:1.
 - Embedded code stands out: the delimiters of Angular and Vue `{{ }}`, template-literal `${ }` and similar embedded blocks use the keyword color instead of muted punctuation.
+- Semantic highlighting: readonly properties such as `this.http` keep the property color instead of the constant (error) color, enum members use the constant color, and namespaces use the type color.
 - Night palettes: properties are a warm sand, so they no longer blend with parameters, and numbers are a clearer orange, apart from booleans and `null`.
 - Light themes: the matching-bracket border is stronger (at least 3:1), and an unfocused selection stands out more from the current-line highlight.
 - The static themes (Night, Dawn, Day, Dusk and their light versions) now go through the same readability clamp as Skymood Adaptive.

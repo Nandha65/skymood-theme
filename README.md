@@ -61,9 +61,15 @@ Every effect can be switched off on its own, or all at once with **Skymood: Togg
 
 ## 🚀 Try it in 10 seconds
 
+```bash
+code --install-extension mvnandhakumar.skymood-theme
+```
+
 1. Install, then click **Turn on** in the welcome message. Want light mode, or to follow your OS? Click Skymood in the status bar and choose **Appearance**.
 2. Run **Skymood: Preview a Full Day** (`Ctrl+Shift+P` / `Cmd+Shift+P`) and watch 24 hours go by in 7 seconds.
 3. Optional: **Skymood: Set Location for Sunrise & Sunset** → `12.97, 77.59` (Bengaluru, for example).
+
+> **Tip:** Skymood looks its best with a clean monospace font such as JetBrains Mono, Cascadia Code or Geist Mono, and `"editor.cursorSmoothCaretAnimation": "on"`.
 
 ## ⌨️ Commands
 
@@ -76,7 +82,6 @@ Every effect can be switched off on its own, or all at once with **Skymood: Togg
 | Skymood: Select Atmosphere Profile | Clear, Overcast, Arctic or Amber |
 | Skymood: Copy Setup Card (Share Your Sky) | Copies a Markdown card of your phase, atmosphere, moon and flow streak; can save it as a 600×240 SVG |
 | Skymood: Configure Settings Sync for Multi-Machine | Keeps Skymood's colors per machine, in one click |
-| Skymood: Set Desktop Wallpaper Folder | Links your local Skymood Studio 4K/5K wallpaper pack to sync your macOS/Windows desktop with the current sky |
 | Skymood: Toggle Playful Effects | All playful effects on or off |
 | Skymood: Celebrate! | Because you deserve it |
 | Skymood: Remove Adaptive Overrides from Settings | Cleans up everything Skymood wrote |
@@ -99,8 +104,8 @@ Or just click the Skymood item in the status bar, which is also where you switch
 | `skymood.playful.flowGlow` / `bugMood` / `errorPulse` / `celebrate` / `confetti` / `goldenHour` / `moonPhase` | `true` | Each effect on its own |
 | `skymood.updateIntervalMinutes` | `5` | How often the colors refresh |
 | `skymood.showStatusBar` | `true` | Show the status bar item |
-| `skymood.wallpaperDirectory` / `skymood.syncDesktopWallpaper` | `""` / `false` | Folder path for Skymood Studio wallpapers and automatic OS background sync |
-| `skymood.wallpaperSize` | `4k` | `4k` or `5k`, when the folder has both |
+
+**Desktop wallpaper sync ([Skymood Studio](#-skymood-core-and-skymood-studio)).** Run **Skymood: Set Desktop Wallpaper Folder** to link your local 4K/5K wallpaper pack, and your macOS or Windows desktop follows the current sky. Settings: `skymood.wallpaperDirectory` (folder path), `skymood.syncDesktopWallpaper` (default `false`) and `skymood.wallpaperSize` (`4k` or `5k`, when the folder has both).
 
 ## 🎨 Also included
 
@@ -148,6 +153,6 @@ Skymood is free, MIT-licensed and built in the open. If it makes your late-night
 - Leave a ⭐ on [GitHub](https://github.com/Nandha65/skymood-theme)
 - Share your sky with **Skymood: Copy Setup Card**
 
-<sub>More tools by TechRefiner: [PlanForge](https://planforge.web.app), a TypeScript engine for spatial layout editors and grid planners.</sub>
+<sub>More tools by TechRefiner: [PlanForge](https://planforge.web.app), a TypeScript engine for spatial layout editors and grid planners, and [DocuMind](https://github.com/Nandha65/documind), a local RAG assistant for chatting with your private documents.</sub>
 
 <sub>MIT License · Built by TechRefiner</sub>

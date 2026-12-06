@@ -429,9 +429,9 @@ function tokenRules(p) {
     r('Attribute', ['entity.other.attribute-name'], p.number, 'italic'),
     r('Decorator', ['meta.decorator', 'entity.name.function.decorator', 'punctuation.decorator'], p.accent),
     r('Punctuation', ['punctuation', 'meta.brace'], mix(p.fg, p.muted, 0.55)),
-    // Edges of embedded code: \${ } in template literals, Angular and Vue {{ }}, <?php ?>, <% %>.
+    // Edges of embedded code: \${ } in template literals, Angular and Vue {{ }} and @if { } blocks, <?php ?>, <% %>.
     r('Interpolation', ['punctuation.definition.template-expression', 'punctuation.section.embedded',
-      'punctuation.definition.interpolation', 'text.html.derivative.ng punctuation.definition.block.ts'], p.keyword),
+      'punctuation.definition.interpolation', 'text.html.derivative punctuation.definition.block.ts'], p.keyword),
     r('Markdown heading', ['markup.heading', 'entity.name.section'], p.accent, 'bold'),
     r('Markdown bold', ['markup.bold'], p.number, 'bold'),
     r('Markdown italic', ['markup.italic'], p.keyword, 'italic'),

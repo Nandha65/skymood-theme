@@ -419,7 +419,7 @@
         "punctuation.definition.template-expression",
         "punctuation.section.embedded",
         "punctuation.definition.interpolation",
-        "text.html.derivative.ng punctuation.definition.block.ts"
+        "text.html.derivative punctuation.definition.block.ts"
       ],
       "settings": {
         "foreground": "#aa3069"

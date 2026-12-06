@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0
+- 🌅 **Preview Sunrise or Sunset**: plays just one transition, Night → Dawn → Day or Day → Dusk → Night, using today's sun times and your atmosphere's twilight. Also in the status bar menu.
+- Status colors of their own, in every phase. Each palette now has a gold for warnings, a blue for info, a green for "added" and a cyan for the terminal, instead of borrowing syntax colors. Before, at night, a warning, an error and a modified file were all near-identical oranges, and at dusk "added" files and terminal green were yellow. The change covers squiggles, the overview ruler, the Problems panel, git decorations, the gutter, diffs and the terminal.
+- Terminal colors get the same readability clamp as code: every ANSI text color stays at or above 4.5:1 against the terminal background, in every phase and atmosphere. In light themes, terminal white was as low as 2.3:1.
+- Embedded code stands out: the delimiters of Angular and Vue `{{ }}`, template-literal `${ }` and similar embedded blocks use the keyword color instead of muted punctuation.
+- Night palettes: properties are a warm sand, so they no longer blend with parameters, and numbers are a clearer orange, apart from booleans and `null`.
+- Light themes: the matching-bracket border is stronger (at least 3:1), and an unfocused selection stands out more from the current-line highlight.
+- The static themes (Night, Dawn, Day, Dusk and their light versions) now go through the same readability clamp as Skymood Adaptive.
+
 ## 2.1.0
 - 🖼️ **Desktop wallpaper sync** for Skymood Studio's 4K/5K sky wallpapers. Run **Skymood: Set Desktop Wallpaper Folder**, pick the `wallpapers` folder from your Studio download, and your desktop changes with the sky: on every phase and atmosphere change, and during **Preview a Full Day**. Works on macOS (`osascript`), Windows (PowerShell) and GNOME on Linux (`gsettings`). New settings `skymood.wallpaperDirectory`, `skymood.syncDesktopWallpaper` (off by default) and `skymood.wallpaperSize` (`4k` or `5k`). Also in the status bar menu.
 - If the folder has no Skymood wallpapers, Skymood says so and links to Skymood Studio.

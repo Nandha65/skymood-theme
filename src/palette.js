@@ -13,8 +13,9 @@ const KEYFRAMES = {
     fg: '#e6d9c8', muted: '#958899', accent: '#f0a35e',
     border: '#2a2433', selection: '#3a2f45', lineHL: '#201b29',
     keyword: '#e8939f', string: '#cdc98e', func: '#f2b880', type: '#d7a6e0',
-    number: '#f59f7a', comment: '#7c7086', variable: '#e6d9c8', constant: '#ef8f6c',
-    operator: '#c9ab92', tag: '#e8939f', property: '#dcc5aa', param: '#e9c7a2'
+    number: '#f2a35f', comment: '#7c7086', variable: '#e6d9c8', constant: '#ef8f6c',
+    operator: '#c9ab92', tag: '#e8939f', property: '#b8ae98', param: '#e9c7a2',
+    warn: '#f5b84f', info: '#a3b2f0', ok: '#b2d685', cyan: '#9adcf0'
   },
   // Soft rose and teal as the sun comes up.
   dawn: {
@@ -23,7 +24,8 @@ const KEYFRAMES = {
     border: '#2d2b40', selection: '#3d3956', lineHL: '#252437',
     keyword: '#f49ac1', string: '#a8dcb5', func: '#ffc799', type: '#9fc4ff',
     number: '#ffb38a', comment: '#7f7996', variable: '#ece4ec', constant: '#ff9e9e',
-    operator: '#c4b8d8', tag: '#f49ac1', property: '#e8c9d8', param: '#f6d2b8'
+    operator: '#c4b8d8', tag: '#f49ac1', property: '#e8c9d8', param: '#f6d2b8',
+    warn: '#f0d06a', info: '#a89cff', ok: '#9fdc9c', cyan: '#86dcea'
   },
   // Crisp, cool, high-clarity palette for focused daytime work.
   day: {
@@ -32,7 +34,8 @@ const KEYFRAMES = {
     border: '#283146', selection: '#2f4566', lineHL: '#222a3b',
     keyword: '#c792ea', string: '#9ee493', func: '#82aaff', type: '#66e0d0',
     number: '#f9b26c', comment: '#717e9a', variable: '#e4ebf5', constant: '#ff8f8f',
-    operator: '#89ddff', tag: '#ff7a93', property: '#b8d4ff', param: '#f2c38f'
+    operator: '#89ddff', tag: '#ff7a93', property: '#b8d4ff', param: '#f2c38f',
+    warn: '#f2d46b', info: '#7aa8ff', ok: '#9ee493', cyan: '#6fe3e8'
   },
   // Sunset purples and oranges for the wind-down.
   dusk: {
@@ -41,7 +44,8 @@ const KEYFRAMES = {
     border: '#33253c', selection: '#4a3050', lineHL: '#281e30',
     keyword: '#ff7eb6', string: '#ffd479', func: '#ff9f6e', type: '#b49cff',
     number: '#ffb86b', comment: '#86728e', variable: '#f0e2ea', constant: '#ff6f91',
-    operator: '#e0a8c8', tag: '#ff7eb6', property: '#f3c5d8', param: '#ffc9a0'
+    operator: '#e0a8c8', tag: '#ff7eb6', property: '#f3c5d8', param: '#ffc9a0',
+    warn: '#ffa94d', info: '#8fa8ff', ok: '#a6dc8f', cyan: '#86d8f0'
   }
 };
 
@@ -55,8 +59,9 @@ const LIGHT_KEYFRAMES = {
     fg: '#3b3129', muted: '#7d6d5e', accent: '#a34f19',
     border: '#dccfbc', selection: '#ecd3b4', lineHL: '#efe6d8',
     keyword: '#a3304b', string: '#56640f', func: '#8f4410', type: '#773b88',
-    number: '#9e4119', comment: '#806f60', variable: '#3b3129', constant: '#ab3626',
-    operator: '#74553f', tag: '#a3304b', property: '#6b4c30', param: '#7f4e20'
+    number: '#8f5a10', comment: '#806f60', variable: '#3b3129', constant: '#ab3626',
+    operator: '#74553f', tag: '#a3304b', property: '#574f42', param: '#7f4e20',
+    warn: '#8a6400', info: '#4a4fba', ok: '#33701f', cyan: '#0a6b94'
   },
   dawn: {
     bg: '#faf7fa', bgAlt: '#f3eef4', bgDeep: '#ebe4ee',
@@ -64,7 +69,8 @@ const LIGHT_KEYFRAMES = {
     border: '#e0d7e5', selection: '#f0d6e4', lineHL: '#f2ecf3',
     keyword: '#aa3069', string: '#2b7349', func: '#9a4e0f', type: '#2c5eb0',
     number: '#a7501a', comment: '#78718c', variable: '#34303f', constant: '#b93746',
-    operator: '#635880', tag: '#aa3069', property: '#784163', param: '#865426'
+    operator: '#635880', tag: '#aa3069', property: '#784163', param: '#865426',
+    warn: '#8c6500', info: '#5a4fc0', ok: '#256b42', cyan: '#0e7488'
   },
   day: {
     bg: '#fbfcfe', bgAlt: '#f2f5fa', bgDeep: '#e8edf5',
@@ -72,7 +78,8 @@ const LIGHT_KEYFRAMES = {
     border: '#d8e0ec', selection: '#cfe2f7', lineHL: '#eef3fa',
     keyword: '#7d35b3', string: '#2a752a', func: '#2357be', type: '#0d7469',
     number: '#a65300', comment: '#647189', variable: '#1f2a3d', constant: '#c0343a',
-    operator: '#0c6887', tag: '#bd2d52', property: '#33558a', param: '#8c520d'
+    operator: '#0c6887', tag: '#bd2d52', property: '#33558a', param: '#8c520d',
+    warn: '#896300', info: '#1f62c4', ok: '#2a752a', cyan: '#0b7285'
   },
   dusk: {
     bg: '#fbf5f3', bgAlt: '#f4ebe9', bgDeep: '#ece1df',
@@ -80,7 +87,8 @@ const LIGHT_KEYFRAMES = {
     border: '#e2d2d0', selection: '#f3d4cc', lineHL: '#f4eae8',
     keyword: '#b42d6d', string: '#7a5a00', func: '#a94a1a', type: '#6446bb',
     number: '#a1520f', comment: '#816d7b', variable: '#3a2b35', constant: '#b92d4c',
-    operator: '#874b6d', tag: '#b42d6d', property: '#7e4366', param: '#985323'
+    operator: '#874b6d', tag: '#b42d6d', property: '#7e4366', param: '#985323',
+    warn: '#a35a00', info: '#3256b8', ok: '#336f22', cyan: '#0a6f8c'
   }
 };
 
@@ -201,7 +209,7 @@ function workbenchColors(p) {
     'editor.lineHighlightBackground': p.lineHL,
     'editor.lineHighlightBorder': '#00000000',
     'editor.selectionBackground': alpha(p.selection, 0.95),
-    'editor.inactiveSelectionBackground': alpha(p.selection, 0.5),
+    'editor.inactiveSelectionBackground': alpha(p.selection, light ? 0.7 : 0.5),
     'editor.selectionHighlightBackground': alpha(p.accent, 0.12),
     'editor.wordHighlightBackground': alpha(p.accent, 0.12),
     'editor.wordHighlightStrongBackground': alpha(p.accent, 0.2),
@@ -214,7 +222,7 @@ function workbenchColors(p) {
     'editorIndentGuide.activeBackground1': alpha(p.accent, 0.45),
     'editorRuler.foreground': p.border,
     'editorBracketMatch.background': alpha(p.accent, 0.15),
-    'editorBracketMatch.border': alpha(p.accent, 0.6),
+    'editorBracketMatch.border': alpha(p.accent, light ? 0.9 : 0.6),
     'editorBracketHighlight.foreground1': p.func,
     'editorBracketHighlight.foreground2': p.keyword,
     'editorBracketHighlight.foreground3': p.type,
@@ -222,13 +230,19 @@ function workbenchColors(p) {
     'editorBracketHighlight.foreground5': p.string,
     'editorBracketHighlight.foreground6': p.tag,
     'editorGutter.background': p.bg,
-    'editorGutter.addedBackground': p.string,
-    'editorGutter.modifiedBackground': p.func,
+    'editorGutter.addedBackground': p.ok,
+    'editorGutter.modifiedBackground': p.info,
     'editorGutter.deletedBackground': p.constant,
     'editorError.foreground': p.constant,
-    'editorWarning.foreground': p.number,
-    'editorInfo.foreground': p.func,
+    'editorWarning.foreground': p.warn,
+    'editorInfo.foreground': p.info,
     'editorHint.foreground': p.type,
+    'editorOverviewRuler.errorForeground': p.constant,
+    'editorOverviewRuler.warningForeground': p.warn,
+    'editorOverviewRuler.infoForeground': p.info,
+    'problemsErrorIcon.foreground': p.constant,
+    'problemsWarningIcon.foreground': p.warn,
+    'problemsInfoIcon.foreground': p.info,
     'editorLink.activeForeground': p.accent,
     'editorCodeLens.foreground': alpha(p.muted, 0.8),
     'editorInlayHint.foreground': alpha(p.muted, 0.9),
@@ -252,7 +266,7 @@ function workbenchColors(p) {
     'peekViewTitle.background': p.bgDeep,
     'peekViewEditor.matchHighlightBackground': alpha(p.accent, 0.3),
     'peekViewResult.matchHighlightBackground': alpha(p.accent, 0.3),
-    'diffEditor.insertedTextBackground': alpha(p.string, 0.14),
+    'diffEditor.insertedTextBackground': alpha(p.ok, 0.14),
     'diffEditor.removedTextBackground': alpha(p.constant, 0.14),
 
     'editorGroup.border': p.border,
@@ -295,7 +309,7 @@ function workbenchColors(p) {
     'list.focusOutline': alpha(p.accent, 0.5),
     'list.highlightForeground': p.accent,
     'list.errorForeground': p.constant,
-    'list.warningForeground': p.number,
+    'list.warningForeground': p.warn,
     'tree.indentGuidesStroke': p.border,
 
     'statusBar.background': p.bgDeep,
@@ -330,19 +344,19 @@ function workbenchColors(p) {
     'terminal.selectionBackground': alpha(p.selection, 0.9),
     'terminal.ansiBlack': light ? p.fg : p.bgDeep,
     'terminal.ansiRed': p.constant,
-    'terminal.ansiGreen': p.string,
-    'terminal.ansiYellow': p.number,
-    'terminal.ansiBlue': p.func,
+    'terminal.ansiGreen': p.ok,
+    'terminal.ansiYellow': p.warn,
+    'terminal.ansiBlue': p.info,
     'terminal.ansiMagenta': p.keyword,
-    'terminal.ansiCyan': p.type,
+    'terminal.ansiCyan': p.cyan,
     'terminal.ansiWhite': light ? p.muted : p.fg,
     'terminal.ansiBrightBlack': light ? mix(p.fg, p.muted, 0.5) : p.muted,
     'terminal.ansiBrightRed': bright(p.constant),
-    'terminal.ansiBrightGreen': bright(p.string),
-    'terminal.ansiBrightYellow': bright(p.number),
-    'terminal.ansiBrightBlue': bright(p.func),
+    'terminal.ansiBrightGreen': bright(p.ok),
+    'terminal.ansiBrightYellow': bright(p.warn),
+    'terminal.ansiBrightBlue': bright(p.info),
     'terminal.ansiBrightMagenta': bright(p.keyword),
-    'terminal.ansiBrightCyan': bright(p.type),
+    'terminal.ansiBrightCyan': bright(p.cyan),
     'terminal.ansiBrightWhite': light ? mix(p.muted, p.bg, 0.3) : '#ffffff',
 
     'input.background': p.bgDeep,
@@ -381,9 +395,9 @@ function workbenchColors(p) {
     'notificationCenterHeader.background': p.bgDeep,
     'notificationLink.foreground': p.accent,
 
-    'gitDecoration.modifiedResourceForeground': p.number,
-    'gitDecoration.untrackedResourceForeground': p.string,
-    'gitDecoration.addedResourceForeground': p.string,
+    'gitDecoration.modifiedResourceForeground': p.warn,
+    'gitDecoration.untrackedResourceForeground': p.ok,
+    'gitDecoration.addedResourceForeground': p.ok,
     'gitDecoration.deletedResourceForeground': p.constant,
     'gitDecoration.ignoredResourceForeground': alpha(p.muted, 0.6),
     'gitDecoration.conflictingResourceForeground': p.keyword
@@ -413,12 +427,15 @@ function tokenRules(p) {
     r('Attribute', ['entity.other.attribute-name'], p.number, 'italic'),
     r('Decorator', ['meta.decorator', 'entity.name.function.decorator', 'punctuation.decorator'], p.accent),
     r('Punctuation', ['punctuation', 'meta.brace'], mix(p.fg, p.muted, 0.55)),
+    // Edges of embedded code: \${ } in template literals, Angular and Vue {{ }}, <?php ?>, <% %>.
+    r('Interpolation', ['punctuation.definition.template-expression', 'punctuation.section.embedded',
+      'punctuation.definition.interpolation', 'text.html.derivative.ng punctuation.definition.block.ts'], p.keyword),
     r('Markdown heading', ['markup.heading', 'entity.name.section'], p.accent, 'bold'),
     r('Markdown bold', ['markup.bold'], p.number, 'bold'),
     r('Markdown italic', ['markup.italic'], p.keyword, 'italic'),
     r('Markdown link', ['markup.underline.link', 'string.other.link'], p.func),
     r('Markdown code', ['markup.inline.raw', 'markup.fenced_code'], p.string),
-    r('Inserted', ['markup.inserted'], p.string),
+    r('Inserted', ['markup.inserted'], p.ok),
     r('Deleted', ['markup.deleted'], p.constant),
     r('Changed', ['markup.changed'], p.number),
     r('Invalid', ['invalid', 'invalid.illegal'], p.constant)

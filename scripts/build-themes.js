@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { KEYFRAMES, LIGHT_KEYFRAMES, workbenchColors, tokenRules } = require('../src/palette');
+const { clampReadability } = require('../src/colorEngine');
 
 const out = path.join(__dirname, '..', 'themes');
 fs.mkdirSync(out, { recursive: true });
@@ -21,13 +22,15 @@ const themes = [
 ];
 
 for (const [file, name, p, type = 'dark'] of themes) {
+  // Same readability clamp as the adaptive themes (code text and terminal colors).
+  const { colors, tokens } = clampReadability(workbenchColors(p), tokenRules(p));
   const theme = {
     $schema: 'vscode://schemas/color-theme',
     name,
     type,
     semanticHighlighting: true,
-    colors: workbenchColors(p),
-    tokenColors: tokenRules(p)
+    colors,
+    tokenColors: tokens
   };
   fs.writeFileSync(path.join(out, file), JSON.stringify(theme, null, 2) + '\n');
   console.log('wrote', file);

@@ -40,13 +40,19 @@
     "editorBracketHighlight.foreground5": "#ffd479",
     "editorBracketHighlight.foreground6": "#ff7eb6",
     "editorGutter.background": "#1f1726",
-    "editorGutter.addedBackground": "#ffd479",
-    "editorGutter.modifiedBackground": "#ff9f6e",
+    "editorGutter.addedBackground": "#a6dc8f",
+    "editorGutter.modifiedBackground": "#8fa8ff",
     "editorGutter.deletedBackground": "#ff6f91",
     "editorError.foreground": "#ff6f91",
-    "editorWarning.foreground": "#ffb86b",
-    "editorInfo.foreground": "#ff9f6e",
+    "editorWarning.foreground": "#ffa94d",
+    "editorInfo.foreground": "#8fa8ff",
     "editorHint.foreground": "#b49cff",
+    "editorOverviewRuler.errorForeground": "#ff6f91",
+    "editorOverviewRuler.warningForeground": "#ffa94d",
+    "editorOverviewRuler.infoForeground": "#8fa8ff",
+    "problemsErrorIcon.foreground": "#ff6f91",
+    "problemsWarningIcon.foreground": "#ffa94d",
+    "problemsInfoIcon.foreground": "#8fa8ff",
     "editorLink.activeForeground": "#ff8a5c",
     "editorCodeLens.foreground": "#a492a7cc",
     "editorInlayHint.foreground": "#a492a7e6",
@@ -69,7 +75,7 @@
     "peekViewTitle.background": "#150f1b",
     "peekViewEditor.matchHighlightBackground": "#ff8a5c4d",
     "peekViewResult.matchHighlightBackground": "#ff8a5c4d",
-    "diffEditor.insertedTextBackground": "#ffd47924",
+    "diffEditor.insertedTextBackground": "#a6dc8f24",
     "diffEditor.removedTextBackground": "#ff6f9124",
     "editorGroup.border": "#33253c",
     "editorGroupHeader.tabsBackground": "#150f1b",
@@ -108,7 +114,7 @@
     "list.focusOutline": "#ff8a5c80",
     "list.highlightForeground": "#ff8a5c",
     "list.errorForeground": "#ff6f91",
-    "list.warningForeground": "#ffb86b",
+    "list.warningForeground": "#ffa94d",
     "tree.indentGuidesStroke": "#33253c",
     "statusBar.background": "#150f1b",
     "statusBar.foreground": "#a492a7",
@@ -140,19 +146,19 @@
     "terminal.selectionBackground": "#4a3050e6",
     "terminal.ansiBlack": "#150f1b",
     "terminal.ansiRed": "#ff6f91",
-    "terminal.ansiGreen": "#ffd479",
-    "terminal.ansiYellow": "#ffb86b",
-    "terminal.ansiBlue": "#ff9f6e",
+    "terminal.ansiGreen": "#a6dc8f",
+    "terminal.ansiYellow": "#ffa94d",
+    "terminal.ansiBlue": "#8fa8ff",
     "terminal.ansiMagenta": "#ff7eb6",
-    "terminal.ansiCyan": "#b49cff",
+    "terminal.ansiCyan": "#86d8f0",
     "terminal.ansiWhite": "#f0e2ea",
     "terminal.ansiBrightBlack": "#a492a7",
     "terminal.ansiBrightRed": "#ff8ca7",
-    "terminal.ansiBrightGreen": "#ffdd94",
-    "terminal.ansiBrightYellow": "#ffc689",
-    "terminal.ansiBrightBlue": "#ffb28b",
+    "terminal.ansiBrightGreen": "#b8e3a5",
+    "terminal.ansiBrightYellow": "#ffba71",
+    "terminal.ansiBrightBlue": "#a5b9ff",
     "terminal.ansiBrightMagenta": "#ff98c5",
-    "terminal.ansiBrightCyan": "#c3b0ff",
+    "terminal.ansiBrightCyan": "#9ee0f3",
     "terminal.ansiBrightWhite": "#ffffff",
     "input.background": "#150f1b",
     "input.foreground": "#f0e2ea",
@@ -187,9 +193,9 @@
     "notifications.border": "#33253c",
     "notificationCenterHeader.background": "#150f1b",
     "notificationLink.foreground": "#ff8a5c",
-    "gitDecoration.modifiedResourceForeground": "#ffb86b",
-    "gitDecoration.untrackedResourceForeground": "#ffd479",
-    "gitDecoration.addedResourceForeground": "#ffd479",
+    "gitDecoration.modifiedResourceForeground": "#ffa94d",
+    "gitDecoration.untrackedResourceForeground": "#a6dc8f",
+    "gitDecoration.addedResourceForeground": "#a6dc8f",
     "gitDecoration.deletedResourceForeground": "#ff6f91",
     "gitDecoration.ignoredResourceForeground": "#a492a799",
     "gitDecoration.conflictingResourceForeground": "#ff7eb6"
@@ -397,6 +403,18 @@
       }
     },
     {
+      "name": "Interpolation",
+      "scope": [
+        "punctuation.definition.template-expression",
+        "punctuation.section.embedded",
+        "punctuation.definition.interpolation",
+        "text.html.derivative.ng punctuation.definition.block.ts"
+      ],
+      "settings": {
+        "foreground": "#ff7eb6"
+      }
+    },
+    {
       "name": "Markdown heading",
       "scope": [
         "markup.heading",
@@ -453,7 +471,7 @@
         "markup.inserted"
       ],
       "settings": {
-        "foreground": "#ffd479"
+        "foreground": "#a6dc8f"
       }
     },
     {

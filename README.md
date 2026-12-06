@@ -77,6 +77,7 @@ code --install-extension mvnandhakumar.skymood-theme
 |---|---|
 | Skymood: Turn On Adaptive Theme | Activates Skymood, in the mode set by `skymood.appearance` |
 | Skymood: Preview a Full Day | Animates the full 24-hour cycle |
+| Skymood: Preview Sunrise or Sunset | Plays just one transition (Night → Dawn → Day, or Day → Dusk → Night) with today's sun times |
 | Skymood: Pin a Phase / Follow the Sun | Locks one palette, or returns to automatic |
 | Skymood: Set Location for Sunrise & Sunset | Pick a city or enter coordinates; switches to real solar times |
 | Skymood: Select Atmosphere Profile | Clear, Overcast, Arctic or Amber |

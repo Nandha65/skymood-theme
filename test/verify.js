@@ -141,6 +141,50 @@ test('clamp fixes an unreadable color, keeping its hue family', () => {
   assert.ok(P.contrast(fixed, '#334455') >= 4.55);
 });
 
+console.log('\nStatus, git and terminal colors');
+{
+  const dE = (a, b) => {
+    const A = CE.hexToOklab(a.slice(0, 7)), B = CE.hexToOklab(b.slice(0, 7));
+    return 100 * Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]);
+  };
+  const over = (c, bg) => (c.length < 9 ? c : P.mix(bg.slice(0, 7), c.slice(0, 7), parseInt(c.slice(7), 16) / 255));
+  const ANSI = ['Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan'];
+  for (const variant of ['dark', 'light']) {
+    test(`${variant}: warnings, errors and git states stay apart; terminal text and UI marks stay readable`, () => {
+      for (const atmosphere of CE.ATMOSPHERE_NAMES) {
+        for (const warmth of [0, 1]) {
+          for (let minute = 0; minute < 1440; minute += 15) {
+            const { colors: c } = CE.compose({ minute, sunrise: 390, sunset: 1110, variant, atmosphere, warmth });
+            const at = `${atmosphere}, warmth ${warmth}, minute ${minute}`;
+            const bg = c['editor.background'];
+            const apart = (a, b, min) => assert.ok(dE(c[a], c[b]) >= min, `${at}: ${a} vs ${b} ΔE ${dE(c[a], c[b]).toFixed(2)}`);
+            apart('editorWarning.foreground', 'editorError.foreground', 6);
+            apart('editorInfo.foreground', 'editorWarning.foreground', 6);
+            apart('gitDecoration.modifiedResourceForeground', 'gitDecoration.deletedResourceForeground', 6);
+            apart('gitDecoration.modifiedResourceForeground', 'gitDecoration.addedResourceForeground', 6);
+            apart('terminal.ansiYellow', 'terminal.ansiRed', 6);
+            apart('terminal.ansiGreen', 'terminal.ansiYellow', 6);
+            apart('terminal.ansiBlue', 'terminal.ansiCyan', 6);
+            apart('terminal.ansiGreen', 'terminal.ansiCyan', 5);
+            assert.ok(P.contrast(c['gitDecoration.addedResourceForeground'], c['sideBar.background']) >= 4.5, `${at}: git added on sidebar`);
+            for (const k of ['editorError', 'editorWarning', 'editorInfo']) {
+              assert.ok(P.contrast(c[`${k}.foreground`], bg) >= 3, `${at}: ${k} squiggle`);
+            }
+            assert.ok(P.contrast(over(c['editorBracketMatch.border'], bg), bg) >= 3, `${at}: bracket match border`);
+            const term = c['terminal.background'];
+            for (const h of ANSI) {
+              for (const k of [`terminal.ansi${h}`, `terminal.ansiBright${h}`]) {
+                assert.ok(P.contrast(c[k], term) >= 4.5, `${at}: ${k} ${c[k]} on ${term}`);
+              }
+            }
+            assert.ok(P.contrast(c['terminal.ansiWhite'], term) >= 4.5, `${at}: ansiWhite`);
+          }
+        }
+      }
+    });
+  }
+}
+
 console.log('\nAtmosphere profiles');
 test('clear leaves the palette untouched', () => {
   const p = CE.blend({ night: 0, dawn: 0, day: 1, dusk: 0 });

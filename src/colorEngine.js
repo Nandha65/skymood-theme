@@ -193,7 +193,28 @@ function clampReadability(colors, tokens) {
     const min = /comment/i.test(rule.name) ? MIN_COMMENT : MIN_TEXT;
     rule.settings.foreground = ensureContrast(rule.settings.foreground, bg, min);
   }
+  const term = colors['terminal.background'];
+  if (term) {
+    for (const [key, min] of terminalFloors(P.isLight({ bg }))) {
+      if (colors[key]) colors[key] = ensureContrast(colors[key], term, min);
+    }
+  }
   return { colors, tokens };
+}
+
+const ANSI_HUES = ['Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan'];
+/**
+ * Minimum contrast for terminal text colors against the terminal background: build logs and stack
+ * traces stay scannable in every phase. Dark black and light bright-white are background-ish by
+ * convention, so they get a lower floor (or none).
+ */
+function terminalFloors(light) {
+  const floors = [['terminal.foreground', MIN_TEXT]];
+  for (const h of ANSI_HUES) floors.push([`terminal.ansi${h}`, MIN_TEXT], [`terminal.ansiBright${h}`, MIN_TEXT]);
+  floors.push(['terminal.ansiBrightBlack', MIN_COMMENT]);
+  if (light) floors.push(['terminal.ansiBlack', MIN_TEXT], ['terminal.ansiWhite', MIN_TEXT], ['terminal.ansiBrightWhite', MIN_COMMENT]);
+  else floors.push(['terminal.ansiWhite', MIN_TEXT], ['terminal.ansiBrightWhite', MIN_TEXT]);
+  return floors;
 }
 
 // ---------- the whole pipeline ----------

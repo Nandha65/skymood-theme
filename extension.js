@@ -491,19 +491,23 @@ async function enable() {
   await render();
 }
 
-async function previewCycle() {
+/**
+ * Animates the colors from minute `start` to `end` (may wrap past midnight), then returns to now.
+ * Pinned phases are ignored while previewing, and flow and bug tints are left out.
+ */
+async function previewRange(title, start, end, frames) {
   if (previewing) return;
   previewing = true;
   try {
     if (!themeActive()) await selectTheme();
     // The theme switch can land a moment after the setting, so pick the variant now and keep it.
     const variant = activeVariant() || preferredVariant();
+    const span = ((end - start) % 1440 + 1440) % 1440 || 1440;
     await vscode.window.withProgress(
-      { location: vscode.ProgressLocation.Notification, title: 'Skymood: previewing a full day', cancellable: true },
+      { location: vscode.ProgressLocation.Notification, title: `Skymood: previewing ${title}`, cancellable: true },
       async (progress, token) => {
-        const frames = 48;
         for (let i = 0; i <= frames && !token.isCancellationRequested; i++) {
-          const minute = (i / frames) * 1440;
+          const minute = (start + (i / frames) * span) % 1440;
           const info = computeState(minute, { forPreview: true, variant });
           const tag = info.fx.golden > 0.35 ? ' ✨ golden hour' : '';
           progress.report({ message: `${formatClock(minute)} · ${LABELS[info.state.dominant]}${tag}`, increment: 100 / frames });
@@ -518,6 +522,29 @@ async function previewCycle() {
     previewing = false;
     await render();
   }
+}
+
+const previewCycle = () => previewRange('a full day', 0, 1440, 48);
+
+/** Plays just one transition, sunrise or sunset, using today's sun times and the atmosphere's twilight. */
+async function previewTransition(which) {
+  if (previewing) return;
+  if (which !== 'sunrise' && which !== 'sunset') {
+    const pick = await vscode.window.showQuickPick([
+      { label: '$(arrow-up) Sunrise', description: 'Night → Dawn → Day', value: 'sunrise' },
+      { label: '$(arrow-down) Sunset', description: 'Day → Dusk → Night', value: 'sunset' }
+    ], { title: 'Skymood: Preview a Transition', placeHolder: 'Which transition?' });
+    if (!pick) return;
+    which = pick.value;
+  }
+  const sun = getSunTimes();
+  const atmosphere = CE.ATMOSPHERES[cfg().get('atmosphere')] ? cfg().get('atmosphere') : 'clear';
+  const tw = CE.twilightFor(atmosphere);
+  // The same anchors as the blend timeline (palette.stateAt), with 15 minutes either side.
+  const [start, end] = which === 'sunrise'
+    ? [sun.sunrise - 90 * tw - 15, sun.sunrise + 150 + 15]
+    : [sun.sunset - 120 - 15, sun.sunset + 90 * tw + 15];
+  await previewRange(which, (start + 1440) % 1440, (end + 1440) % 1440, 36);
 }
 
 // ---------------- desktop wallpaper (Skymood Studio) ----------------
@@ -744,6 +771,7 @@ async function menu() {
     cmd('$(location) Set Location (City or Coordinates)', 'skymood.setLocation',
       { description: cfg().get('cityName', '') || undefined }),
     cmd('$(play) Preview a Full Day (7s)', 'skymood.previewCycle'),
+    cmd('$(play) Preview Sunrise or Sunset', 'skymood.previewTransition'),
     cmd('$(device-desktop) Set Desktop Wallpaper Folder', 'skymood.setWallpaperFolder',
       { description: wallpaperOn() ? 'Wallpaper follows the sky' : 'Skymood Studio' }),
     sep('Playful'),
@@ -788,6 +816,7 @@ function activate(context) {
   reg('skymood.enable', enable);
   reg('skymood.pickAppearance', pickAppearance); // from the menu
   reg('skymood.previewCycle', previewCycle);
+  reg('skymood.previewTransition', previewTransition);
   reg('skymood.pickPhase', pickPhase);
   reg('skymood.setLocation', setLocation);
   reg('skymood.togglePlayful', togglePlayful);

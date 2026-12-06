@@ -9,6 +9,7 @@
 - Night palettes: properties are a warm sand, so they no longer blend with parameters, and numbers are a clearer orange, apart from booleans and `null`.
 - Light themes: the matching-bracket border is stronger (at least 3:1), and an unfocused selection stands out more from the current-line highlight.
 - The static themes (Night, Dawn, Day, Dusk and their light versions) now go through the same readability clamp as Skymood Adaptive.
+- Marketplace listing: clearer name ("Auto Day/Night Dark & Light Theme"), a description that leads with what Skymood does, focused keywords, and Themes as the only category.
 
 ## 2.1.0
 - 🖼️ **Desktop wallpaper sync** for Skymood Studio's 4K/5K sky wallpapers. Run **Skymood: Set Desktop Wallpaper Folder**, pick the `wallpapers` folder from your Studio download, and your desktop changes with the sky: on every phase and atmosphere change, and during **Preview a Full Day**. Works on macOS (`osascript`), Windows (PowerShell) and GNOME on Linux (`gsettings`). New settings `skymood.wallpaperDirectory`, `skymood.syncDesktopWallpaper` (off by default) and `skymood.wallpaperSize` (`4k` or `5k`). Also in the status bar menu.

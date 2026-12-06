@@ -1,7 +1,7 @@
 {
   "name": "skymood-theme",
-  "displayName": "Skymood — Adaptive Day/Night Theme",
-  "description": "A living color theme, in dark and light, that shifts with your day, plus playful touches: a glow when you are in the flow, a soft red pulse when new errors appear, confetti when your errors hit zero, golden hour at sunset and the moon phase at night.",
+  "displayName": "Skymood — Auto Day/Night Dark & Light Theme",
+  "description": "Day/night VS Code theme, in dark and light, that shifts its colors with sunrise and sunset: low-blue-light night warmth, WCAG AA contrast, optional OS dark/light following, plus a flow glow and confetti when errors hit zero.",
   "version": "2.2.0",
   "publisher": "mvnandhakumar",
   "author": {
@@ -28,30 +28,30 @@
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Themes",
-    "Other"
+    "Themes"
   ],
   "keywords": [
-    "theme",
+    "day night theme",
+    "low blue light",
+    "eye care",
+    "dynamic theme",
+    "auto dark light",
     "dark theme",
     "light theme",
     "adaptive",
-    "day night",
-    "skymood",
+    "auto theme",
     "blue light",
     "night shift",
-    "sunset",
-    "auto theme",
-    "playful",
-    "flow state",
-    "moon phase",
+    "sunrise sunset",
+    "circadian",
+    "eye strain",
+    "wcag",
+    "skymood",
     "golden hour",
-    "fun",
+    "moon phase",
+    "flow state",
     "confetti",
-    "errors",
-    "atmosphere",
-    "settings sync",
-    "city"
+    "atmosphere"
   ],
   "main": "./extension.js",
   "extensionKind": [

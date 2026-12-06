@@ -6,7 +6,7 @@
 
 ### The VS Code theme that lives on your schedule ☀️ 🌅 🌙
 
-A theme that shifts with the real sky, from crisp daylight to warm, low-blue night. In dark and light.
+An automatic day/night VS Code theme, in dark and light, that shifts with sunrise and sunset: from crisp daylight to warm, low-blue-light night.
 It also notices you: it glows when you're in the flow, breathes a soft red when errors show up, and throws confetti when they hit zero.
 
 ![Skymood shifting through a full day](images/day-cycle.gif)
